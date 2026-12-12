@@ -4627,15 +4627,19 @@ applyFilter();
       first.parentNode.insertBefore(tag,first);
     }catch(e){ fallback(); }
   })();
-  function dismissGate(){ if(entered) return; entered=true;
-    if(gate) gate.classList.add("gate-gone");
+  /* Gate dismissal is unconditional and first: the shop must open on the tap
+     whatever YouTube is doing. (Bug Dec 12: enterShop set entered=true before
+     dismissGate, whose early return then skipped the dismissal — music, no shop.) */
+  function dismissGate(){ entered=true;
+    if(gate){ gate.classList.add("gate-gone"); gate.style.pointerEvents="none"; }
     document.body.classList.remove("gate-open");
     setTimeout(function(){ if(gate) gate.style.display="none"; },600);
   }
   function enterShop(){
-    entered=true;
-    if(soundOn) startAudible();
+    var first=!entered;
     dismissGate(); reflect();
+    if(soundOn) startAudible();
+    if(!first) return;
     setTimeout(function(){ if(wantMusic()&&(!isPlaying()||isMutedNow())) startAudible(); },1200);
     setTimeout(function(){ if(wantMusic()&&(!isPlaying()||isMutedNow())) startAudible(); },3500);
     setTimeout(function(){ if(wantMusic()&&!playerReady) fallback(); },12000);
