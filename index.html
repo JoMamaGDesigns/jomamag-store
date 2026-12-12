@@ -237,15 +237,7 @@ footer{margin-top:56px;border-top:2px solid var(--gold);padding:28px 0 44px;colo
 .lang-btn[aria-pressed="true"]{background:var(--gold-bright);color:#241038;border-color:var(--gold-bright);font-weight:600}
 [dir="rtl"] .bty-arrow{display:inline-block;transform:scaleX(-1)}
 [dir="rtl"] .sec-mask{margin-right:0;margin-left:10px}
-/* Background music — Catherine's chosen YouTube smooth-jazz video plays through YouTube's own
-   embedded player, HIDDEN by her design of record: she never sees a player or a YouTube link
-   anywhere on the page. The "Enter — Sound On" button IS the play button — one tap opens the
-   shop and starts the music — and the corner sound button is the only visible music control.
-   The holder is parked fully off-screen at a real player size (320×180), NOT display:none:
-   display:none can make a browser kill the iframe's playback, while an off-screen iframe at
-   full size keeps playing audibly. pointer-events are off so it can never catch a tap. */
-#ytHolder{position:fixed;left:-400px;top:0;width:320px;height:180px;pointer-events:none;overflow:hidden}
-#ytHolder iframe{width:100%;height:100%;border:0;display:block}
+/* Background music: hidden own-hosted Christmas audio; corner button is the only visible control. */
 .sound-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--purple-deep);color:var(--gold-bright);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
 .sound-btn:hover{background:#2c1150}
 .sound-btn svg{width:18px;height:18px;flex:none}
@@ -272,11 +264,8 @@ body.gate-open{overflow:hidden}
 :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://i.ytimg.com">
 </head>
 <body class="gate-open">
-<div id="ytHolder" aria-hidden="true"><iframe id="ytPlayer" src="https://www.youtube.com/embed/JdkAqW2PwX8?autoplay=0&amp;loop=1&amp;playlist=JdkAqW2PwX8&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;modestbranding=1&amp;disablekb=1&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" title="Shop music — EQ Lounge smooth jazz" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <noscript><style>#entryGate{display:none}body{overflow:auto !important}</style></noscript>
 
 <!-- Top search — the first thing on the page, over the entrance and pinned at the top inside:
@@ -885,15 +874,11 @@ body.gate-open{overflow:hidden}
     <p>#JoMamaG · Sharp and clean, every time.</p>
     <p class="small">Please know: everything in this shop is avatar clothing for Meta Horizon, worn in Horizon Worlds and the Avatar Editor. Prices are in Meta Credits, and all sales happen through Meta&rsquo;s own system, under Meta&rsquo;s rules — Meta may restrict, change, or remove listings under its policies. These pieces live inside Meta&rsquo;s platform, so they can&rsquo;t be transferred or used outside it.</p>
     <p class="small">Thinking of a special request? The Special Requests Accepted invitation on this page explains what can and can&rsquo;t be made under Meta&rsquo;s rules.</p>
+      <p class="small">Christmas music: &ldquo;Oh, Christmas Tree&rdquo;, &ldquo;Deck the Halls A&rdquo;, &ldquo;Silent Night&rdquo; and &ldquo;It Came Upon a Midnight Clear&rdquo; by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.</p>
   </div>
 </footer>
 
-<!-- Background music — Catherine's pick, the way the shop's music worked before: her EQ Lounge
-     smooth-jazz video (youtube.com/watch?v=JdkAqW2PwX8 — smooth jazz guitar, gentle saxophone,
-     mellow Rhodes, soulful R&B groove) linked into the page through YouTube's embedded player.
-     The player is HIDDEN — parked off-screen in the stylesheet, never seen — and the entry
-     gate's "Enter — Sound On" button is its play button. The music is on by default and
-     starts at the entry-gate tap; the corner Sound button is the only visible control. -->
+<!-- Background music: hidden Christmas audio; Enter is the play button. -->
 <button class="sound-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Music on — tap to turn the background music off">
   <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
   <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
@@ -3592,6 +3577,10 @@ var KIND_OVERRIDES={"atlas":"dresses","chaos's hoodie":"tops",
   "royal purple velvet christmas suit jacket":"suits","emerald velvet christmas suit jacket":"suits",
   "emerald velvet christmas suit pants":"suits","ruby velvet christmas suit pants":"suits",
   "ruby velvet christmas suit jacket":"suits","midnight velvet christmas suit jacket":"suits","midnight velvet christmas suit pants":"suits",
+  "red satin bow suit jacket":"suits","red satin bow suit pants":"suits",
+  "black satin bow suit jacket":"suits","black satin bow suit pants":"suits",
+  "royal blue bow suit jacket":"suits","royal blue bow suit pants":"suits",
+  "royal green bow suit jacket":"suits","royal green bow suit pants":"suits",
   /* Catherine's set law (2026-11-21): a set piece lives ONLY with its set — never also on a
      garment-type wall, or the shop shows duplicates; a buyer who wants just the pants or
      just the top buys it right where the set stands. Suit-set pieces pin to Suits; every
@@ -4306,7 +4295,7 @@ function applyFilter(){
   var searching=qWords.length>0;
   if(heroIntro) heroIntro.classList.toggle("hidden",searching);
   if(heroBanner) heroBanner.classList.toggle("hidden",searching);
-  var visible=0, seenNames={};
+  var visible=0, seenNames={}, bowSeen={}; /* BOW_SUIT_ONCE */
   document.querySelectorAll(".card").forEach(function(card){
     var okCat = currentFilter==="all" || card.getAttribute("data-cat")===currentFilter;
     var okLine = qWords.length>0 || card.getAttribute("data-line")===currentLine || card.getAttribute("data-line")==="both";
@@ -4319,7 +4308,9 @@ function applyFilter(){
       hay.split(/[^a-z0-9']+/).forEach(function(hw){ if(hw) hayStems[stemWord(hw)]=1; });
       okQ = qWords.every(function(w,i){ return hay.indexOf(w)>-1 || !!hayStems[qStems[i]]; });
     }
-    var show=okCat&&okLine&&okKind&&okQ; card.classList.toggle("hidden",!show);
+    var show=okCat&&okLine&&okKind&&okQ;
+    if(show && currentKind==="sets" && /bow suit (jacket|pants)$/.test(card.getAttribute("data-name")||"")){ if(bowSeen[card.getAttribute("data-name")]) show=false; else bowSeen[card.getAttribute("data-name")]=1; }
+    card.classList.toggle("hidden",!show);
     /* A piece shown in two places (the paisley pair) still counts once. */
     if(show && !seenNames[card.getAttribute("data-name")]){ seenNames[card.getAttribute("data-name")]=1; visible++; }
   });
@@ -4527,194 +4518,83 @@ lineTabs.forEach(function(tab){
 applyFilter();
 </script>
 <script>
-/* Background music — Catherine's pick, linked in the background the way the shop's music worked
-   before: her EQ Lounge smooth-jazz video (JdkAqW2PwX8) played through YouTube's embedded
-   player, HIDDEN from view — parked off-screen at real size, never display:none. Browsers
-   will not let a page make sound before the visitor taps, so the entry gate — the boutique
-   door — is the tap that starts it: the Enter button IS the play button. Two faults made it
-   silent on phones, both fixed here and kept: (1) the player was never unmuted — a YouTube
-   player that starts (or is left) muted stays silent no matter what setVolume says, so
-   startAudible() calls unMute() + setVolume(90) + playVideo(); (2) those calls must land
-   synchronously inside the tap handler — startAudible() is the first thing the Enter tap
-   runs, with no timers or promises in between, and if the player is not ready yet the tap
-   is remembered (pendingPlay) and honoured the moment it is. The iframe also carries
-   allow="autoplay" (set in onReady), so the browser delegates sound permission to the
-   player itself. The video loops (loop + playlist of itself, with an ended-state restart
-   as a backstop), and the loop then stays on; only a deliberate tap on the corner sound
-   button turns it off. If a phone pauses the music in the background, coming back to the
-   tab (or the next tap) starts it again — never after a deliberate off. */
+/* Christmas music — the shop's own hosted audio (no YouTube, no visible player or link).
+   "Oh, Christmas Tree", "Deck the Halls A", "Silent Night" and "It Came Upon a Midnight
+   Clear" by Kevin MacLeod (incompetech.com), licensed CC BY 4.0; credit in the footer.
+   Tracks are stored as text beside the page and decoded to blob audio; the first is
+   fetched while the visitor is at the door, so the Enter tap plays it straight away,
+   the rest load in the background, and the four loop. Enter IS the play button; the
+   corner sound button is the only visible control. */
 (function(){
-  var VIDEO_ID="JdkAqW2PwX8";
-  var btn=document.getElementById("soundBtn");
-  var label=document.getElementById("soundLabel");
-  var iconOn=document.getElementById("soundIconOn");
-  var iconOff=document.getElementById("soundIconOff");
-  var gate=document.getElementById("entryGate");
-  var gateBtn=document.getElementById("gateEnter");
-  var gateContact=document.getElementById("gateContact");
-  var gateContactNote=document.getElementById("gateContactNote");
-  var entered=false, soundOn=true;
-  var player=null, playerReady=false, pendingPlay=false;
+  var TRACKS=["assets/christmas-music-1.txt","assets/christmas-music-2.txt","assets/christmas-music-3.txt","assets/christmas-music-4.txt"];
+  var btn=document.getElementById("soundBtn"),label=document.getElementById("soundLabel");
+  var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
+  var gate=document.getElementById("entryGate"),gateBtn=document.getElementById("gateEnter");
+  var gateContact=document.getElementById("gateContact"),gateContactNote=document.getElementById("gateContactNote");
+  var audio=new Audio(); audio.preload="auto"; audio.volume=0.6; audio.loop=false;
+  var entered=false,soundOn=true,track=0,cache={},loading={},pending=false;
   if(gateContact){ gateContact.addEventListener("click",function(){
     var addr="jomamagdesigns@gmail.com";
     if(gateContactNote){ gateContactNote.textContent="Email me at "+addr+" \u2014 address copied."; gateContactNote.hidden=false; }
     if(typeof copyText==="function") copyText(addr,"Email address copied \u2014 "+addr);
     else if(typeof showToast==="function") showToast("Email me at "+addr);
   });
-  /* The gate is a door — the page's first-tap-anywhere handler would carry the visitor
-     inside on this same tap and the address would never be seen. This one button holds
-     the door: the tap shows the address here, and entering stays a separate tap. */
   gateContact.addEventListener("pointerdown",function(e){ e.stopPropagation(); });
   gateContact.addEventListener("touchstart",function(e){ e.stopPropagation(); },{passive:true});
   }
-
-  function reflect(){
-    if(!btn) return;
-    label.textContent = soundOn ? "Sound on" : "Sound off";
-    iconOn.style.display = soundOn ? "" : "none";
-    iconOff.style.display = soundOn ? "none" : "";
-    btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
-    btn.setAttribute("aria-label", soundOn ? "Music on — tap to turn the background music off" : "Music off — tap to turn the background music on");
+  function reflect(){ if(!btn) return;
+    label.textContent=soundOn?"Sound on":"Sound off";
+    iconOn.style.display=soundOn?"":"none"; iconOff.style.display=soundOn?"none":"";
+    btn.setAttribute("aria-pressed",soundOn?"true":"false");
+    btn.setAttribute("aria-label",soundOn?"Music on — tap to turn the background music off":"Music off — tap to turn the background music on");
   }
-
-  function wantMusic(){ return entered && soundOn; }
-
-  /* The audible start — unMute FIRST, then volume, then play, in that order, synchronously.
-     setVolume() on a muted player changes nothing the ear can hear; that missing unMute()
-     was the silence. Callers run this directly inside the tap handler so the call carries
-     the visitor's gesture. If the player is still loading, the tap is remembered and
-     onReady runs this the instant the player exists. */
-  function startAudible(){
-    if(!soundOn) return;
-    if(!player || !playerReady){ pendingPlay=true; return; }
-    pendingPlay=false;
-    try{ player.unMute(); }catch(e){}
-    try{ player.setVolume(90); }catch(e){}
-    try{ player.playVideo(); }catch(e){}
+  function load(i){
+    if(cache[i]) return Promise.resolve(cache[i]);
+    if(loading[i]) return loading[i];
+    loading[i]=fetch(TRACKS[i]).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
+      var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
+      for(var j=0;j<bin.length;j++) bytes[j]=bin.charCodeAt(j);
+      cache[i]=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+      return cache[i];
+    }).catch(function(){ loading[i]=null; return null; });
+    return loading[i];
   }
-
-  function playMusic(){ startAudible(); }
-
-  function pauseMusic(){
-    if(!player || !playerReady) return;
-    try{ player.pauseVideo(); }catch(e){}
+  function playTrack(i){
+    track=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
+    if(cache[track]){
+      if(audio.src!==cache[track]) audio.src=cache[track];
+      var p=audio.play(); if(p&&p.catch) p.catch(function(){});
+      load((track+1)%TRACKS.length); return;
+    }
+    pending=true;
+    load(track).then(function(url){ if(url&&pending&&entered&&soundOn){ pending=false; playTrack(track); } });
   }
-
-  function isPlaying(){
-    if(!player || !playerReady) return false;
-    /* Buffering (3) counts as starting: re-calling playVideo() into a buffering
-       player restarts its buffer, which is how the music could stay silent. */
-    try{ var st=player.getPlayerState(); return st===1 || st===3; }catch(e){ return false; }
-  }
-
-  function isMutedNow(){
-    if(!player || !playerReady) return false;
-    try{ return player.isMuted(); }catch(e){ return false; }
-  }
-
-  /* The YouTube IFrame API, loaded once; it calls back when it is ready to build the player. */
-  window.onYouTubeIframeAPIReady=function(){
-    try{
-      player=new YT.Player("ytPlayer",{
-        events:{
-          onReady:function(){
-            playerReady=true;
-            /* Delegate autoplay to the cross-origin iframe and name it, before any play
-               attempt: without allow="autoplay" Chrome/Android can let the video run
-               while refusing its sound. */
-            try{
-              var f=player.getIframe();
-              if(f){
-                f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
-                f.setAttribute("title","Shop music — EQ Lounge smooth jazz");
-              }
-            }catch(e){}
-            try{ player.setVolume(90); }catch(e){}
-            /* A tap that arrived before the player existed is honoured now, unmuted. */
-            if(wantMusic() || pendingPlay) startAudible();
-          },
-          onStateChange:function(ev){
-            /* The loop backstop: if the video ever reaches its end, start it over, unmuted. */
-            if(ev.data===0 && wantMusic()){ try{ player.seekTo(0); }catch(e){} startAudible(); }
-            /* Playing but muted is still silence: if the player reports it is playing
-               while muted and the shopper wants sound, unmute it again. */
-            if(ev.data===1 && wantMusic() && isMutedNow()){ try{ player.unMute(); player.setVolume(90); }catch(e){} }
-          },
-          onError:function(){
-            /* A hiccup at YouTube's end: try the video once more shortly, if the shopper still wants music. */
-            setTimeout(function(){ if(wantMusic()) startAudible(); },3000);
-          }
-        }
-      });
-    }catch(e){}
-  };
-  (function loadApi(){
-    try{
-      var tag=document.createElement("script");
-      tag.src="https://www.youtube.com/iframe_api";
-      var first=document.getElementsByTagName("script")[0];
-      first.parentNode.insertBefore(tag,first);
-    }catch(e){}
-  })();
-
-  function dismissGate(){
-    if(entered) return;
-    entered=true;
-    if(gate){ gate.classList.add("gate-gone"); }
+  audio.addEventListener("ended",function(){ if(entered&&soundOn) playTrack(track+1); });
+  audio.addEventListener("error",function(){ if(entered&&soundOn) setTimeout(function(){ playTrack(track+1); },800); });
+  load(0).then(function(url){ if(url&&!audio.src){ audio.src=url; } load(1); });
+  function dismissGate(){ if(entered) return; entered=true;
+    if(gate) gate.classList.add("gate-gone");
     document.body.classList.remove("gate-open");
     setTimeout(function(){ if(gate) gate.style.display="none"; },600);
   }
-
-  function enterShop(){
-    /* The audible start runs FIRST, synchronously inside the tap — before the gate
-       animation or anything else can put distance between the gesture and the call. */
-    if(soundOn) startAudible();
-    dismissGate();
-    reflect();
-    /* Watchdog: phones can still swallow the first start (player late, tab half-asleep).
-       A few seconds after entry, if the music should be playing but is silent or muted,
-       start it again. The player itself is hidden, so this retry — plus the first-tap
-       revival below — is what carries the start; the corner sound button remains the
-       only deliberate off. */
-    setTimeout(function(){ if(wantMusic() && (!isPlaying() || isMutedNow())) startAudible(); },1200);
-    setTimeout(function(){ if(wantMusic() && (!isPlaying() || isMutedNow())) startAudible(); },3500);
-  }
-
-  /* The door tap: the one gold button enters the boutique with the sound on. */
+  function enterShop(){ entered=true; if(soundOn) playTrack(track); dismissGate(); reflect(); }
   if(gateBtn) gateBtn.addEventListener("click",enterShop);
-
-  /* Fallback: the visitor's first touch anywhere opens the door and starts the music. After
-     entry, any tap also revives the music if a phone paused it in the background — the sound
-     button is the only deliberate off, and it stands this down. */
   function firstTap(e){
-    if(e && e.target && e.target.closest && e.target.closest("#soundBtn")) return; /* the sound button runs its own toggle */
-    if(e && e.target && e.target.closest && e.target.closest("#ytHolder")) return; /* the hidden player takes no taps — it sits off-screen with pointer-events off */
+    if(e&&e.target&&e.target.closest&&e.target.closest("#soundBtn")) return;
     if(!entered){ enterShop(); return; }
-    if(wantMusic() && (!isPlaying() || isMutedNow())) startAudible();
+    if(soundOn&&audio.paused&&!pending) playTrack(track);
   }
   document.addEventListener("pointerdown",firstTap);
   document.addEventListener("touchstart",firstTap,{passive:true});
-
-  /* Returning to the tab: phones love pausing background audio — start it again on sight. */
   document.addEventListener("visibilitychange",function(){
-    if(document.visibilityState!=="visible" || !wantMusic()) return;
-    if(!isPlaying() || isMutedNow()) startAudible();
+    if(document.visibilityState==="visible"&&entered&&soundOn&&audio.paused) playTrack(track);
   });
-
-  /* The corner sound button: after entry it is the on/off toggle — the only way the music turns off. */
   if(btn) btn.addEventListener("click",function(){
-    dismissGate();
-    entered=true;
-    if(soundOn){
-      soundOn=false;
-      pauseMusic();
-    }else{
-      soundOn=true;
-      playMusic();
-    }
+    dismissGate(); entered=true;
+    if(soundOn){ soundOn=false; pending=false; audio.pause(); }
+    else { soundOn=true; playTrack(track); }
     reflect();
   });
-
   if(gateBtn){ try{ gateBtn.focus({preventScroll:true}); }catch(e){} }
   reflect();
 })();
