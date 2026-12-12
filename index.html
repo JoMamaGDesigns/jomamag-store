@@ -238,7 +238,7 @@ footer{margin-top:56px;border-top:2px solid var(--gold);padding:28px 0 44px;colo
 [dir="rtl"] .bty-arrow{display:inline-block;transform:scaleX(-1)}
 [dir="rtl"] .sec-mask{margin-right:0;margin-left:10px}
 /* Background music: hidden own-hosted Christmas audio; corner button is the only visible control. */
-.sound-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--purple-deep);color:var(--gold-bright);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
+#ytHolder{position:fixed;left:-400px;top:0;width:320px;height:180px;pointer-events:none;overflow:hidden} #ytHolder iframe{width:100%;height:100%;border:0;display:block} .sound-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--purple-deep);color:var(--gold-bright);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
 .sound-btn:hover{background:#2c1150}
 .sound-btn svg{width:18px;height:18px;flex:none}
 @media (prefers-color-scheme: dark){.sound-btn:hover{background:#33165c}}
@@ -874,11 +874,12 @@ body.gate-open{overflow:hidden}
     <p>#JoMamaG · Sharp and clean, every time.</p>
     <p class="small">Please know: everything in this shop is avatar clothing for Meta Horizon, worn in Horizon Worlds and the Avatar Editor. Prices are in Meta Credits, and all sales happen through Meta&rsquo;s own system, under Meta&rsquo;s rules — Meta may restrict, change, or remove listings under its policies. These pieces live inside Meta&rsquo;s platform, so they can&rsquo;t be transferred or used outside it.</p>
     <p class="small">Thinking of a special request? The Special Requests Accepted invitation on this page explains what can and can&rsquo;t be made under Meta&rsquo;s rules.</p>
-      <p class="small">Christmas music: &ldquo;Oh, Christmas Tree&rdquo;, &ldquo;Deck the Halls A&rdquo;, &ldquo;Silent Night&rdquo; and &ldquo;It Came Upon a Midnight Clear&rdquo; by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.</p>
+      <p class="small">Christmas music streamed from YouTube. Fallback tracks: &ldquo;Oh, Christmas Tree&rdquo;, &ldquo;Deck the Halls A&rdquo;, &ldquo;Silent Night&rdquo; and &ldquo;It Came Upon a Midnight Clear&rdquo; by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.</p>
   </div>
 </footer>
 
-<!-- Background music: hidden Christmas audio; Enter is the play button. -->
+<!-- Background music: YouTube Motown Christmas; Enter is the play button. -->
+<div id="ytHolder" aria-hidden="true"><div id="ytPlayer"></div></div>
 <button class="sound-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Music on — tap to turn the background music off">
   <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
   <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
@@ -4518,14 +4519,13 @@ lineTabs.forEach(function(tab){
 applyFilter();
 </script>
 <script>
-/* Christmas music — the shop's own hosted audio (no YouTube, no visible player or link).
-   "Oh, Christmas Tree", "Deck the Halls A", "Silent Night" and "It Came Upon a Midnight
-   Clear" by Kevin MacLeod (incompetech.com), licensed CC BY 4.0; credit in the footer.
-   Tracks are stored as text beside the page and decoded to blob audio; the first is
-   fetched while the visitor is at the door, so the Enter tap plays it straight away,
-   the rest load in the background, and the four loop. Enter IS the play button; the
-   corner sound button is the only visible control. */
+/* Christmas music — Catherine's Motown Christmas video, streamed from YouTube through
+   YouTube's official IFrame API (video _N9rEh3qg-E; nothing downloaded or rehosted).
+   Enter IS the play button; the corner sound button is the only visible control; the
+   video loops. If YouTube ever refuses the embed, the shop's hosted Kevin MacLeod
+   Christmas tracks take over automatically so the shop is never silent. */
 (function(){
+  var VIDEO_ID="_N9rEh3qg-E";
   var TRACKS=["assets/christmas-music-1.txt","assets/christmas-music-2.txt","assets/christmas-music-3.txt","assets/christmas-music-4.txt"];
   var btn=document.getElementById("soundBtn"),label=document.getElementById("soundLabel");
   var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
@@ -4533,6 +4533,7 @@ applyFilter();
   var gateContact=document.getElementById("gateContact"),gateContactNote=document.getElementById("gateContactNote");
   var audio=new Audio(); audio.preload="auto"; audio.volume=0.6; audio.loop=false;
   var entered=false,soundOn=true,track=0,cache={},loading={},pending=false;
+  var player=null,playerReady=false,pendingPlay=false,ytFailed=false;
   if(gateContact){ gateContact.addEventListener("click",function(){
     var addr="jomamagdesigns@gmail.com";
     if(gateContactNote){ gateContactNote.textContent="Email me at "+addr+" \u2014 address copied."; gateContactNote.hidden=false; }
@@ -4548,6 +4549,8 @@ applyFilter();
     btn.setAttribute("aria-pressed",soundOn?"true":"false");
     btn.setAttribute("aria-label",soundOn?"Music on — tap to turn the background music off":"Music off — tap to turn the background music on");
   }
+  function wantMusic(){ return entered && soundOn; }
+  /* Hosted fallback, used only if YouTube refuses the embed. */
   function load(i){
     if(cache[i]) return Promise.resolve(cache[i]);
     if(loading[i]) return loading[i];
@@ -4569,30 +4572,89 @@ applyFilter();
     pending=true;
     load(track).then(function(url){ if(url&&pending&&entered&&soundOn){ pending=false; playTrack(track); } });
   }
-  audio.addEventListener("ended",function(){ if(entered&&soundOn) playTrack(track+1); });
-  audio.addEventListener("error",function(){ if(entered&&soundOn) setTimeout(function(){ playTrack(track+1); },800); });
-  load(0).then(function(url){ if(url&&!audio.src){ audio.src=url; } load(1); });
+  audio.addEventListener("ended",function(){ if(ytFailed&&entered&&soundOn) playTrack(track+1); });
+  /* YouTube start: unMute first, then volume, then play, synchronously inside the tap. */
+  function startAudible(){
+    if(!soundOn) return;
+    if(ytFailed){ if(entered) playTrack(track); return; }
+    if(!player||!playerReady){ pendingPlay=true; return; }
+    pendingPlay=false;
+    try{ player.unMute(); }catch(e){}
+    try{ player.setVolume(90); }catch(e){}
+    try{ player.playVideo(); }catch(e){}
+  }
+  function isPlaying(){
+    if(ytFailed) return !audio.paused;
+    if(!player||!playerReady) return false;
+    try{ return player.getPlayerState()===1; }catch(e){ return false; }
+  }
+  function isMutedNow(){
+    if(ytFailed||!player||!playerReady) return false;
+    try{ return player.isMuted(); }catch(e){ return false; }
+  }
+  function fallback(){
+    if(ytFailed) return; ytFailed=true; pendingPlay=false;
+    try{ if(player) player.pauseVideo(); }catch(e){}
+    if(wantMusic()) playTrack(track);
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    try{
+      player=new YT.Player("ytPlayer",{
+        videoId:VIDEO_ID,width:"100%",height:"100%",
+        playerVars:{autoplay:0,loop:1,playlist:VIDEO_ID,playsinline:1,controls:0,rel:0,modestbranding:1,disablekb:1},
+        events:{
+          onReady:function(){
+            playerReady=true;
+            try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Soulful Motown Christmas"); } }catch(e){}
+            try{ player.setVolume(90); }catch(e){}
+            if(wantMusic()||pendingPlay) startAudible();
+          },
+          onStateChange:function(ev){
+            if(ev.data===0&&wantMusic()&&!ytFailed){ try{ player.seekTo(0); }catch(e){} startAudible(); }
+            if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(90); }catch(e){} }
+          },
+          onError:function(){ fallback(); }
+        }
+      });
+    }catch(e){ fallback(); }
+  };
+  (function loadApi(){
+    try{
+      var tag=document.createElement("script");
+      tag.src="https://www.youtube.com/iframe_api";
+      tag.onerror=function(){ fallback(); };
+      var first=document.getElementsByTagName("script")[0];
+      first.parentNode.insertBefore(tag,first);
+    }catch(e){ fallback(); }
+  })();
   function dismissGate(){ if(entered) return; entered=true;
     if(gate) gate.classList.add("gate-gone");
     document.body.classList.remove("gate-open");
     setTimeout(function(){ if(gate) gate.style.display="none"; },600);
   }
-  function enterShop(){ entered=true; if(soundOn) playTrack(track); dismissGate(); reflect(); }
+  function enterShop(){
+    entered=true;
+    if(soundOn) startAudible();
+    dismissGate(); reflect();
+    setTimeout(function(){ if(wantMusic()&&(!isPlaying()||isMutedNow())) startAudible(); },1200);
+    setTimeout(function(){ if(wantMusic()&&(!isPlaying()||isMutedNow())) startAudible(); },3500);
+    setTimeout(function(){ if(wantMusic()&&!playerReady) fallback(); },12000);
+  }
   if(gateBtn) gateBtn.addEventListener("click",enterShop);
   function firstTap(e){
     if(e&&e.target&&e.target.closest&&e.target.closest("#soundBtn")) return;
     if(!entered){ enterShop(); return; }
-    if(soundOn&&audio.paused&&!pending) playTrack(track);
+    if(wantMusic()&&(!isPlaying()||isMutedNow())) startAudible();
   }
   document.addEventListener("pointerdown",firstTap);
   document.addEventListener("touchstart",firstTap,{passive:true});
   document.addEventListener("visibilitychange",function(){
-    if(document.visibilityState==="visible"&&entered&&soundOn&&audio.paused) playTrack(track);
+    if(document.visibilityState==="visible"&&wantMusic()&&!isPlaying()) startAudible();
   });
   if(btn) btn.addEventListener("click",function(){
     dismissGate(); entered=true;
-    if(soundOn){ soundOn=false; pending=false; audio.pause(); }
-    else { soundOn=true; playTrack(track); }
+    if(soundOn){ soundOn=false; pending=false; pendingPlay=false; audio.pause(); try{ if(player&&playerReady) player.pauseVideo(); }catch(e){} }
+    else { soundOn=true; startAudible(); }
     reflect();
   });
   if(gateBtn){ try{ gateBtn.focus({preventScroll:true}); }catch(e){} }
