@@ -3655,6 +3655,10 @@ function kindsOf(it){
      cap keeps its Joggers place) — the hats wall had no tab at all before this. */
   if(/\bhat\b|\bcap\b|beanie/i.test(it.name||"") && ks.indexOf("hats")===-1) ks.push("hats");
   if(/matching set|his & hers/i.test(it.catLabel||"") && ks.indexOf("sets")===-1) ks.push("sets");
+  /* Sweaters for Men (Catherine, 2026-12-12: "Some people are just looking for sweaters") -
+     every men's sweater also files under its own easy-to-find tab, while keeping its
+     Men's Tops and Christmas places. Sweater dresses are women's dresses, never here. */
+  if(lineOf(it)==="men" && /sweater/i.test(hay) && !/dress/i.test(it.name||"") && ks.indexOf("sweaters")===-1) ks.push("sweaters");
   /* The skirts stand on the Dresses wall — its own lede reads "gowns, dresses and skirts" —
      so a skirt files under Dresses too; otherwise the Dresses tap hides the very skirts
      standing on that wall (the button read 28 while the wall holds 30 pieces).
@@ -4196,7 +4200,7 @@ function scrollToFirstResult(){
      line — not on an earlier set section that merely holds one of its pieces. (The Tops
      tap landed on Outfits, whose one set top was all Catherine saw: "only this comes up.") */
   if(typeof currentKind!=="undefined" && currentKind!=="all"){
-    var wallFor={women:{dresses:"dresses","tops-family":"tops-women",tops:"tops-women",tees:"tops-women",trousers:"trousers-women",corduroys:"corduroys-women",jeans:"jeans",joggers:"joggers-women",shoes:"shoes",hats:"hats",suits:"suits-women"},men:{"tops-family":"tops-men",tops:"tops-men",tees:"tops-men",trousers:"trousers-men",jeans:"jeans-men",joggers:"joggers-men",shoes:"shoes",hats:"hats",suits:"suits-men"}};
+    var wallFor={women:{dresses:"dresses","tops-family":"tops-women",tops:"tops-women",tees:"tops-women",trousers:"trousers-women",corduroys:"corduroys-women",jeans:"jeans",joggers:"joggers-women",shoes:"shoes",hats:"hats",suits:"suits-women"},men:{sweaters:"tops-men","tops-family":"tops-men",tops:"tops-men",tees:"tops-men",trousers:"trousers-men",jeans:"jeans-men",joggers:"joggers-men",shoes:"shoes",hats:"hats",suits:"suits-men"}};
     var wn=(wallFor[currentLine]||{})[currentKind];
     if(wn){
       var wsec=document.querySelector('[data-section="'+wn+'"]');
@@ -4320,7 +4324,7 @@ function applyFilter(){
      wall, not a long scroll of near-empty sections each holding one stray piece
      (Catherine, 2026-11-21: the Tops view showed her the Outfits section's single set top
      and the Rose Capsule's single tee). Kinds with no wall (Sets) keep the scattered view. */
-  var WALL_FOR={women:{dresses:"dresses","tops-family":"tops-women",tops:"tops-women",tees:"tops-women",trousers:"trousers-women",corduroys:"corduroys-women",jeans:"jeans",joggers:"joggers-women",shoes:"shoes",hats:"hats",suits:"suits-women"},men:{"tops-family":"tops-men",tops:"tops-men",tees:"tops-men",trousers:"trousers-men",jeans:"jeans-men",joggers:"joggers-men",shoes:"shoes",hats:"hats",suits:"suits-men"}};
+  var WALL_FOR={women:{dresses:"dresses","tops-family":"tops-women",tops:"tops-women",tees:"tops-women",trousers:"trousers-women",corduroys:"corduroys-women",jeans:"jeans",joggers:"joggers-women",shoes:"shoes",hats:"hats",suits:"suits-women"},men:{sweaters:"tops-men","tops-family":"tops-men",tops:"tops-men",tees:"tops-men",trousers:"trousers-men",jeans:"jeans-men",joggers:"joggers-men",shoes:"shoes",hats:"hats",suits:"suits-men"}};
   var wallKey=(currentKind!=="all" && !searching) ? (WALL_FOR[currentLine]||{})[currentKind] : null;
   document.querySelectorAll("[data-section]").forEach(function(sec){
     if(wallKey && sec.getAttribute("data-section")!==wallKey){ sec.classList.add("hidden"); return; }
@@ -4382,7 +4386,7 @@ function applyFilter(){
   if(ch){
     var anyCh=false;
     ch.querySelectorAll(".card,.vip-card").forEach(function(c){ if(!c.classList.contains("hidden")) anyCh=true; });
-    ch.classList.toggle("hidden", !anyCh);
+    ch.classList.toggle("hidden", !anyCh || currentKind==="sweaters");
   }
   document.querySelectorAll(".soon-band, section[aria-labelledby='sr-invite-h']").forEach(function(el){
     el.classList.toggle("hidden",searching || currentKind!=="all" || currentFilter!=="all");
@@ -4431,7 +4435,7 @@ if(topSearchInput) topSearchInput.addEventListener("input",function(){ syncSearc
    one card in that line get a sub-tab; "All" shows the whole line exactly as before. */
 var KIND_DEFS={
   women:[["dresses","Dresses & Skirts"],["tops-family","Tops"],["trousers","Trousers"],["corduroys","Corduroys"],["jeans","Jeans"],["joggers","Joggers"],["shoes","Shoes"],["hats","Hats"],["suits","Suits"],["sets","Sets"]],
-  men:[["tops-family","Tops"],["trousers","Trousers"],["jeans","Jeans"],["joggers","Joggers"],["shoes","Shoes"],["hats","Hats"],["suits","Suits"],["sets","Sets"]]
+  men:[["sweaters","Sweaters for Men"],["tops-family","Tops"],["trousers","Trousers"],["jeans","Jeans"],["joggers","Joggers"],["shoes","Shoes"],["hats","Hats"],["suits","Suits"],["sets","Sets"]]
 };
 var subbars={women:document.getElementById("subbarWomen"),men:document.getElementById("subbarMen")};
 function buildSubbar(line){
@@ -4531,7 +4535,7 @@ applyFilter();
   var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
   var gate=document.getElementById("entryGate"),gateBtn=document.getElementById("gateEnter");
   var gateContact=document.getElementById("gateContact"),gateContactNote=document.getElementById("gateContactNote");
-  var audio=new Audio(); audio.preload="auto"; audio.volume=0.6; audio.loop=false;
+  var audio=new Audio(); audio.preload="auto"; audio.volume=0.2; audio.loop=false;
   var entered=false,soundOn=true,track=0,cache={},loading={},pending=false;
   var player=null,playerReady=false,pendingPlay=false,ytFailed=false;
   if(gateContact){ gateContact.addEventListener("click",function(){
@@ -4580,7 +4584,7 @@ applyFilter();
     if(!player||!playerReady){ pendingPlay=true; return; }
     pendingPlay=false;
     try{ player.unMute(); }catch(e){}
-    try{ player.setVolume(90); }catch(e){}
+    try{ player.setVolume(30); }catch(e){}
     try{ player.playVideo(); }catch(e){}
   }
   function isPlaying(){
@@ -4606,12 +4610,12 @@ applyFilter();
           onReady:function(){
             playerReady=true;
             try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Soulful Motown Christmas"); } }catch(e){}
-            try{ player.setVolume(90); }catch(e){}
+            try{ player.setVolume(30); }catch(e){}
             if(wantMusic()||pendingPlay) startAudible();
           },
           onStateChange:function(ev){
             if(ev.data===0&&wantMusic()&&!ytFailed){ try{ player.seekTo(0); }catch(e){} startAudible(); }
-            if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(90); }catch(e){} }
+            if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(30); }catch(e){} }
           },
           onError:function(){ fallback(); }
         }
