@@ -4588,7 +4588,7 @@ applyFilter();
   var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
   var gate=document.getElementById("entryGate"),gateBtn=document.getElementById("gateEnter");
   var gateContact=document.getElementById("gateContact"),gateContactNote=document.getElementById("gateContactNote");
-  var audio=new Audio(); audio.preload="auto"; audio.volume=0.2; audio.loop=false;
+  var audio=new Audio(); audio.preload="auto"; audio.volume=0.15; audio.loop=false;
   var entered=false,soundOn=true,track=0,cache={},loading={},pending=false;
   var player=null,playerReady=false,pendingPlay=false,ytFailed=false;
   if(gateContact){ gateContact.addEventListener("click",function(){
@@ -4637,7 +4637,7 @@ applyFilter();
     if(!player||!playerReady){ pendingPlay=true; return; }
     pendingPlay=false;
     try{ player.unMute(); }catch(e){}
-    try{ player.setVolume(30); }catch(e){}
+    try{ player.setVolume(22); }catch(e){}
     try{ player.playVideo(); }catch(e){}
   }
   function isPlaying(){
@@ -4663,12 +4663,12 @@ applyFilter();
           onReady:function(){
             playerReady=true;
             try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Soulful Motown Christmas"); } }catch(e){}
-            try{ player.setVolume(30); }catch(e){}
+            try{ player.setVolume(22); }catch(e){}
             if(wantMusic()||pendingPlay) startAudible();
           },
           onStateChange:function(ev){
             if(ev.data===0&&wantMusic()&&!ytFailed){ try{ player.seekTo(0); }catch(e){} startAudible(); }
-            if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(30); }catch(e){} }
+            if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(22); }catch(e){} }
           },
           onError:function(){ fallback(); }
         }
