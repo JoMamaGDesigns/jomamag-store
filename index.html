@@ -106,6 +106,12 @@ section.headliner{padding-top:36px}
 .topsearch{position:sticky;top:0;z-index:110;background:var(--purple-deep);border-bottom:2px solid var(--gold);padding:10px 0 8px;box-shadow:var(--shadow)}
 .topsearch .search{display:block;width:100%}
 .topsearch .count-line{margin-top:6px}
+/* Search results stand in one grid right under the search box (2026-12-17: "savanna"
+   matched a card 976px down, behind the language, credits and category bars, so on a
+   laptop that would not scroll the search looked broken). While a search is typed those
+   bars and the catalogue walls step aside; clearing the box restores the whole shop. */
+#searchResults{padding:18px 0 8px}
+body.searching .langbar,body.searching .credits-entry,body.searching .linebar,body.searching .subbar,body.searching .filterbar,body.searching [data-section],body.searching [data-showcase],body.searching [data-zodiac],body.searching [data-christmas]{display:none !important}
 
 /* Filter bar — not sticky, and chips only: the pinned top bar carries the search and the
    count, so this bar never repeats them. */
@@ -275,6 +281,7 @@ body.gate-open{overflow:hidden}
   <input class="search" id="topSearch" type="search" placeholder="Search by name — try “leopard” or “purple”" aria-label="Search pieces by name">
   <div class="count-line" id="topCountLine" aria-live="polite"></div>
 </div></div>
+<div class="wrap"><section id="searchResults" class="hidden" aria-label="Search results"><div class="grid" id="searchResultsGrid"></div></section></div>
 
 <!-- Entry gate — the boutique door. The page is silent behind it; the one gold button enters with the sound on. -->
 <div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateWelcome">
@@ -3695,7 +3702,7 @@ var KIND_OVERRIDES={"atlas":"dresses","chaos's hoodie":"tops",
   "cow print skinny jeans":"sets","leopard print skinny jeans":"sets","tiger print skinny jeans":"sets",
   "dalmatian print skinny jeans":"sets","cheetah print skinny jeans":"sets","giraffe print skinny jeans":"sets",
   "zebra print skinny jeans":"sets","python print skinny jeans":"sets",
-  "diamond kintsugi gown":"sets","midnight rose":"sets","royal prism":"sets","savanna noir":"sets","turquoise purple glass jacket":"suits","turquoise purple glass pants":"suits","ruby glass jacket":"suits","ruby glass pants":"suits","emerald glass jacket":"suits","emerald glass pants":"suits","diamond glass jacket":"suits","diamond glass pants":"suits","gold glass jacket":"suits","gold glass pants":"suits","red sakura leggings":"trousers","red patent corset":"sets","red patent leggings":"sets","nutcracker christmas pajama top — men":"sets","nutcracker christmas pajama pants — men":"sets","nutcracker christmas pajama pants — women":"sets","mrs. claus christmas pajama pants — women":"sets","midnight rose gown":"sets","crimson winter coat":"sets"};
+  "diamond kintsugi gown":"sets","midnight rose":"sets","royal prism":"sets",/* Savanna Noir unpinned 2026-12-17: its signature home is gone, so "sets" left the dress standing nowhere and search found only its shoes; it now files Dresses (+Sets from its label) */"turquoise purple glass jacket":"suits","turquoise purple glass pants":"suits","ruby glass jacket":"suits","ruby glass pants":"suits","emerald glass jacket":"suits","emerald glass pants":"suits","diamond glass jacket":"suits","diamond glass pants":"suits","gold glass jacket":"suits","gold glass pants":"suits","red sakura leggings":"trousers","red patent corset":"sets","red patent leggings":"sets","nutcracker christmas pajama top — men":"sets","nutcracker christmas pajama pants — men":"sets","nutcracker christmas pajama pants — women":"sets","mrs. claus christmas pajama pants — women":"sets","midnight rose gown":"sets","crimson winter coat":"sets"};
 function kindOf(it){
   /* Catherine's category ruling: every jogger piece files under Joggers, and the corduroys get
      their own Corduroys category — never lumped in with the trousers. The Jeans tab holds
@@ -4421,6 +4428,11 @@ function applyFilter(){
   var searching=qWords.length>0;
   if(heroIntro) heroIntro.classList.toggle("hidden",searching);
   if(heroBanner) heroBanner.classList.toggle("hidden",searching);
+  document.body.classList.toggle("searching",searching);
+  var resultsSec=document.getElementById("searchResults"), resultsGrid=document.getElementById("searchResultsGrid");
+  if(resultsGrid) resultsGrid.innerHTML=""; /* clones never enter the count below */
+  if(resultsSec) resultsSec.classList.add("hidden");
+  if(searching){ var gateEl=document.getElementById("entryGate"); if(gateEl){ gateEl.classList.add("gate-gone"); gateEl.style.pointerEvents="none"; } document.body.classList.remove("gate-open"); }
   var visible=0, seenNames={}, bowSeen={}; /* BOW_SUIT_ONCE */
   document.querySelectorAll(".card").forEach(function(card){
     var okCat = currentFilter==="all" || card.getAttribute("data-cat")===currentFilter;
@@ -4522,6 +4534,18 @@ function applyFilter(){
     }
     lab.classList.toggle("hidden",!any);
   });
+  /* One showing of each matching piece, side by side right under the search box —
+     never scattered down their home walls below the fold. */
+  if(searching && resultsGrid){
+    var resultSeen={};
+    document.querySelectorAll(".card:not(.hidden), .vip-card:not(.hidden)").forEach(function(c){
+      var nm=c.getAttribute("data-name")||c.textContent.trim().slice(0,80);
+      if(resultSeen[nm]) return; resultSeen[nm]=1;
+      resultsGrid.appendChild(c.cloneNode(true));
+    });
+    if(resultsGrid.children.length && resultsSec) resultsSec.classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
   var cd=T[curLang]||T.en;
   var totalPieces=0, allNames={};
   ITEMS.forEach(function(it){ if(it.gap||it.showcase) return; var n=it.name.toLowerCase(); if(RENDERED_NAMES[n] && !allNames[n]){ allNames[n]=1; totalPieces++; } });
