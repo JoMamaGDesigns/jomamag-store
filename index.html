@@ -887,7 +887,7 @@ body.gate-open{overflow:hidden}
   </div>
 </footer>
 
-<!-- Background music: Catherine's Christmas mix on YouTube (Mariah Carey first); Enter is the play button. -->
+<!-- Background music: Catherine's Soul Holiday playlist video on YouTube; Enter is the play button. -->
 <div id="ytHolder" aria-hidden="true"><div id="ytPlayer"></div></div>
 <button class="sound-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Music on — tap to turn the background music off">
   <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
@@ -4761,15 +4761,15 @@ lineTabs.forEach(function(tab){
 applyFilter();
 </script>
 <script>
-/* Christmas music — Catherine's Christmas mix, streamed from YouTube through
-   YouTube's official IFrame API (YouTube mix/radio playlist RDATgsfgc291bGZ1bA,
-   which starts with a Mariah Carey Christmas track; nothing downloaded or rehosted).
+/* Christmas music — Catherine's Soul Holiday pick, streamed from YouTube through
+   YouTube's official IFrame API (the "SOUL HOLIDAY PLAYLIST" classic soul
+   Christmas video 83HgzR0DMp0; nothing downloaded or rehosted).
    Enter IS the play button; the corner sound button is the only visible control; the
-   mix loops back to its start when it ends. If YouTube ever refuses the embed, the
+   video loops. If YouTube ever refuses the embed, the
    shop's hosted Kevin MacLeod Christmas tracks take over automatically so the shop
    is never silent. */
 (function(){
-  var PLAYLIST_ID="RDATgsfgc291bGZ1bA";
+  var VIDEO_ID="83HgzR0DMp0";
   var TRACKS=["assets/christmas-music-1.txt","assets/christmas-music-2.txt","assets/christmas-music-3.txt","assets/christmas-music-4.txt"];
   var btn=document.getElementById("soundBtn"),label=document.getElementById("soundLabel");
   var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
@@ -4844,20 +4844,17 @@ applyFilter();
   window.onYouTubeIframeAPIReady=function(){
     try{
       player=new YT.Player("ytPlayer",{
-        width:"100%",height:"100%",
-        playerVars:{autoplay:0,loop:1,listType:"playlist",list:PLAYLIST_ID,playsinline:1,controls:0,rel:0,modestbranding:1,disablekb:1},
+        videoId:VIDEO_ID,width:"100%",height:"100%",
+        playerVars:{autoplay:0,playsinline:1,controls:0,rel:0,modestbranding:1,disablekb:1},
         events:{
           onReady:function(){
             playerReady=true;
-            /* Load the mix itself, from its own first track (Mariah Carey) —
-               never the seed video alone. */
-            try{ player.cuePlaylist({listType:"playlist",list:PLAYLIST_ID,index:0}); }catch(e){}
-            try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Catherine's Christmas mix"); } }catch(e){}
+            try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Catherine's Soul Holiday pick"); } }catch(e){}
             try{ player.setVolume(22); }catch(e){}
             if(wantMusic()||pendingPlay) startAudible();
           },
           onStateChange:function(ev){
-            if(ev.data===0&&wantMusic()&&!ytFailed){ try{ var pl=player.getPlaylist(); if(pl&&pl.length>1){ player.playVideoAt(0); } else { player.seekTo(0); } }catch(e){ try{ player.seekTo(0); }catch(e2){} } startAudible(); }
+            if(ev.data===0&&wantMusic()&&!ytFailed){ try{ player.seekTo(0); }catch(e){} startAudible(); }
             if(ev.data===1&&wantMusic()&&isMutedNow()){ try{ player.unMute(); player.setVolume(22); }catch(e){} }
           },
           onError:function(){ fallback(); }
