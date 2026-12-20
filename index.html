@@ -932,6 +932,7 @@ body.gate-open{overflow:hidden}
 <script src="assets/cards-inline-20261218-a.js"></script>
 <script src="assets/cards-inline-20261218-b.js"></script>
 <script src="assets/emerald-filigree-gown-20261219.js"></script>
+<script src="assets/emerald-filigree-shoes-20261219.js"></script>
 <script>
 var ITEMS = [
   /* The Rose Capsule */
@@ -1598,7 +1599,9 @@ var ITEMS = [
   {"name": "Peacock Court Gown", "price": 500, "cat": "signature", "catLabel": "Couture · Gown", "note": "Peacock court gown — jewel-eyed feathers on deep teal. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=1016296044074982", "img": window.__PEACOCK_COURT_IMG, "imgAlt": "Peacock Court Gown — the finished gown, front view, render"},
   {"name": "Jo Mama G Signature Gown", "price": 500, "cat": "signature", "catLabel": "Couture · Gown", "note": "Jo Mama G's signature gown — black lace, illusion bodice and diamond strands. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=887436417697212", "img": window.__SIGNATURE_GOWN_IMG, "imgAlt": "Jo Mama G Signature Gown — the finished gown, front view, render"},
   /* Added 2026-12-19 — Emerald Filigree Gown published; appended so translation indices never shift. Dresses wall. */
-  {"name": "Emerald Filigree Gown", "price": 350, "cat": "signature", "catLabel": "Gown", "note": "Deep emerald velvet gown with gold filigree, a centred gold buckle with an emerald, and a gold shell at the hem. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=1475463111404571", "img": window.__EMERALD_FILIGREE_GOWN_IMG, "imgAlt": "Emerald Filigree Gown — the finished gown, front view, bench render"},
+  {"name": "Emerald Filigree Gown", "price": 350, "cat": "signature", "catLabel": "Gown", "note": "Deep emerald velvet gown with gold filigree, a centred gold buckle with an emerald, and a gold shell at the hem. Matching Emerald Filigree Shoes available — in Shoes. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=1475463111404571", "img": window.__EMERALD_FILIGREE_GOWN_IMG, "imgAlt": "Emerald Filigree Gown — the finished gown, front view, bench render"},
+  /* Added 2026-12-19 — Emerald Filigree Shoes (repair1, the final pair) published; appended so translation indices never shift. Shoes shelf plus matching set beside the gown. */
+  {"name": "Emerald Filigree Shoes", "price": 200, "cat": "signature", "catLabel": "Women's shoes — Matching set", "note": "Made to match the Emerald Filigree Gown.", "url": "https://horizon.meta.com/avatar/item?id=2652231025293449", "img": window.__EMERALD_FILIGREE_SHOES_IMG, "imgAlt": "Emerald Filigree Shoes — the finished shoes, front view, bench render"},
 ];
 
 /* ============ Languages ============ */
@@ -4012,6 +4015,7 @@ function render(){
       ["Houndstooth Shrug","Houndstooth Blazer","Houndstooth Fitted Pants","Black Ponte Pants"],
       ["Charcoal Pinstripe Suit Jacket","Charcoal Pinstripe Suit Pants"],
       ["Scarlet Mrs Claus Dress","Mrs. Claus Shoes"],
+      ["Emerald Filigree Gown","Emerald Filigree Shoes"],
       ["America, Pants","America shoes"]
     ];
     var setPos={}, setAnchor={};
@@ -4190,7 +4194,7 @@ function render(){
       "Diamond Kintsugi Mules","Obsidian Bloom Mules","Midnight Rose Mules","Royal Prism Mules","Crystal Cluster Mules",
       "Savanna Noir Shoes","Divine Vine Slingbacks","Velvet & Lace Slingbacks","Queens Ruby Heart High-Tops",
       "Jo Mama G Jogger Sneakers — Deep Purple","Jo Mama G Jogger Sneakers — Black","Jo Mama G Jogger Sneakers — Deep Fuchsia","Jo Mama G Jogger Sneakers — Teal",
-      "Ruby Velvet Christmas Suit Shoes","Emerald Velvet Christmas Suit Shoes","Midnight Velvet Christmas Suit Shoes","Red Satin Bow Suit Shoes","Black Satin Bow Suit Shoes","Royal Blue Satin Bow Suit Shoes","Royal Green Satin Bow Suit Shoes","Charcoal Pinstripe Shoes","Deep Red Pinstripe Shoes","Jet Black Pinstripe Shoes","Turquoise Purple Glass Little Heels Shoes","Ruby Glass Little Heels Shoes","Diamond Glass Little Heels Shoes","Gold Glass Little Heels Shoes","Mrs. Claus Shoes","America shoes"
+      "Ruby Velvet Christmas Suit Shoes","Emerald Velvet Christmas Suit Shoes","Midnight Velvet Christmas Suit Shoes","Red Satin Bow Suit Shoes","Black Satin Bow Suit Shoes","Royal Blue Satin Bow Suit Shoes","Royal Green Satin Bow Suit Shoes","Charcoal Pinstripe Shoes","Deep Red Pinstripe Shoes","Jet Black Pinstripe Shoes","Turquoise Purple Glass Little Heels Shoes","Ruby Glass Little Heels Shoes","Diamond Glass Little Heels Shoes","Gold Glass Little Heels Shoes","Emerald Filigree Shoes","Mrs. Claus Shoes","America shoes"
     ];
     shoeOrder.forEach(function(nm){ var src=cardsByName[nm]; if(src) grids.shoes.appendChild(src.cloneNode(true)); });
   }
