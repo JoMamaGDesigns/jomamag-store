@@ -952,6 +952,8 @@ body.gate-open{overflow:hidden}
 <script src="assets/pink-filigree-heels-20261222.js"></script>
 <script src="assets/golden-sunflower-gown-20261222.js"></script>
 <script src="assets/golden-sunflower-heels-20261222.js"></script>
+<script src="assets/purple-sunflower-gown-20261222.js"></script>
+<script src="assets/purple-sunflower-heels-20261222.js"></script>
 <script>
 var ITEMS = [
   /* The Rose Capsule */
@@ -1644,7 +1646,10 @@ var ITEMS = [
   {"name": "Pink Filigree Jewel Heels", "price": 200, "cat": "signature", "catLabel": "Women's shoes — Matching set", "note": "Made to match the Pink Filigree Jewel Gown.", "url": "https://horizon.meta.com/avatar/item?id=1959676581680439", "img": window.__PINK_FILIGREE_HEELS_IMG, "imgAlt": "Pink Filigree Jewel Heels — the finished heels, front view, bench render"},,
   /* Added 2026-12-22 — Golden Sunflower set published today; appended so translation indices never shift. Dresses wall + Shoes shelf, mate notes both ways. */
   {"name": "Golden Sunflower Gown", "price": 350, "cat": "signature", "catLabel": "Gown", "note": "Golden couture gown embroidered with sunflowers, green leaves and amber jewels. Matching Golden Sunflower Heels available — in Shoes. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=1877063629995987", "img": window.__GOLDEN_SUNFLOWER_GOWN_IMG, "imgAlt": "Golden Sunflower Gown — the finished gown, front view"},
-  {"name": "Golden Sunflower Heels", "price": 200, "cat": "signature", "catLabel": "Women's shoes — Matching set", "note": "Made to match the Golden Sunflower Gown.", "url": "https://horizon.meta.com/avatar/item?id=1639851777463201", "img": window.__GOLDEN_SUNFLOWER_HEELS_IMG, "imgAlt": "Golden Sunflower Heels — the finished heels, front view, bench render"},
+  {"name": "Golden Sunflower Heels", "price": 200, "cat": "signature", "catLabel": "Women's shoes — Matching set", "note": "Made to match the Golden Sunflower Gown.", "url": "https://horizon.meta.com/avatar/item?id=1639851777463201", "img": window.__GOLDEN_SUNFLOWER_HEELS_IMG, "imgAlt": "Golden Sunflower Heels — the finished heels, front view, bench render"},,
+  /* Added 2026-12-22 — Purple Sunflower set published today; appended so translation indices never shift. Dresses wall + Shoes shelf, mate notes both ways. */
+  {"name": "Purple Sunflower Gown", "price": 350, "cat": "signature", "catLabel": "Gown", "note": "Purple velvet couture gown embroidered with gold sunflowers, purple roses, green leaves and amethyst jewels. Matching Purple Sunflower Heels available — in Shoes. Jo Mama G couture.", "url": "https://horizon.meta.com/avatar/item?id=1510874397703606", "img": window.__PURPLE_SUNFLOWER_GOWN_IMG, "imgAlt": "Purple Sunflower Gown — the finished gown, front view"},
+  {"name": "Purple Sunflower Heels", "price": 200, "cat": "signature", "catLabel": "Women's shoes — Matching set", "note": "Made to match the Purple Sunflower Gown.", "url": "https://horizon.meta.com/avatar/item?id=1177690188375206", "img": window.__PURPLE_SUNFLOWER_HEELS_IMG, "imgAlt": "Purple Sunflower Heels — the finished heels, front view, bench render"},
 ];
 
 /* ============ Languages ============ */
@@ -4063,6 +4068,7 @@ function render(){
       ["Royal Sapphire Filigree Gown","Royal Sapphire Filigree Heels"],
       ["Pink Filigree Jewel Gown","Pink Filigree Jewel Heels"],
       ["Golden Sunflower Gown","Golden Sunflower Heels"],
+      ["Purple Sunflower Gown","Purple Sunflower Heels"],
       ["Sapphire Fan Gown","Sapphire Fan Shoes"],
       ["Burgundy Gold Snowflake Turtleneck Dress","Burgundy Gold Snowflake Shoes"],
       ["Black Silver Diamond Gown","Black Silver Diamond Shoes"],
@@ -4226,7 +4232,7 @@ function render(){
   }
   if(grids.dresses){
     var dressOrder=[
-      "Golden Sunflower Gown","Pink Filigree Jewel Gown","Scarlet Cascade Wine Gown","Royal Sapphire Filigree Gown","Emerald Filigree Gown","Rose Gold Pink Gown","Turquoise Cascade Gown","Emerald Rose Gown","Black Silver Diamond Gown","Teal Velvet Gown","Teal Peacock Gown","Midnight Bow Dress","Royal Purple Gown",
+      "Purple Sunflower Gown","Golden Sunflower Gown","Pink Filigree Jewel Gown","Scarlet Cascade Wine Gown","Royal Sapphire Filigree Gown","Emerald Filigree Gown","Rose Gold Pink Gown","Turquoise Cascade Gown","Emerald Rose Gown","Black Silver Diamond Gown","Teal Velvet Gown","Teal Peacock Gown","Midnight Bow Dress","Royal Purple Gown",
       "Radiant Medallion Gown — One Seal",
       "Tiger Noir","Atlas","The Black Widow's Lace","Royal Purple Widow's Lace Gown","Purple Violet Widow's Lace Gown","Garnet Wine Widow's Lace Gown","Midnight Blue Widow's Lace Gown","Emerald Widow's Lace Gown",
       "Moonlit Web Gown","Highland Cow Chic Dress","Olive Suede Fringe Dress","Kitenge Crescent Dress",
@@ -4251,7 +4257,7 @@ function render(){
       "Diamond Kintsugi Mules","Obsidian Bloom Mules","Midnight Rose Mules","Royal Prism Mules","Crystal Cluster Mules",
       "Savanna Noir Shoes","Divine Vine Slingbacks","Velvet & Lace Slingbacks","Queens Ruby Heart High-Tops",
       "Jo Mama G Jogger Sneakers — Deep Purple","Jo Mama G Jogger Sneakers — Black","Jo Mama G Jogger Sneakers — Deep Fuchsia","Jo Mama G Jogger Sneakers — Teal",
-      "Ruby Velvet Christmas Suit Shoes","Emerald Velvet Christmas Suit Shoes","Midnight Velvet Christmas Suit Shoes","Red Satin Bow Suit Shoes","Black Satin Bow Suit Shoes","Royal Blue Satin Bow Suit Shoes","Royal Green Satin Bow Suit Shoes","Charcoal Pinstripe Shoes","Deep Red Pinstripe Shoes","Jet Black Pinstripe Shoes","Turquoise Purple Glass Little Heels Shoes","Ruby Glass Little Heels Shoes","Diamond Glass Little Heels Shoes","Gold Glass Little Heels Shoes","Sapphire Fan Shoes","Burgundy Gold Snowflake Shoes","Black Silver Diamond Shoes","Turquoise Cascade Shoes","Emerald Rose Shoes","Teal Velvet Shoes","Teal Peacock Shoes","Rose Gold Pink Shoes","Champagne Pearl Shoes","Emerald Bow Shoes","Emerald Filigree Shoes","Mrs. Claus Shoes","America shoes","Scarlet Cascade Wine Heels","Royal Sapphire Filigree Heels","Pink Filigree Jewel Heels","Golden Sunflower Heels"
+      "Ruby Velvet Christmas Suit Shoes","Emerald Velvet Christmas Suit Shoes","Midnight Velvet Christmas Suit Shoes","Red Satin Bow Suit Shoes","Black Satin Bow Suit Shoes","Royal Blue Satin Bow Suit Shoes","Royal Green Satin Bow Suit Shoes","Charcoal Pinstripe Shoes","Deep Red Pinstripe Shoes","Jet Black Pinstripe Shoes","Turquoise Purple Glass Little Heels Shoes","Ruby Glass Little Heels Shoes","Diamond Glass Little Heels Shoes","Gold Glass Little Heels Shoes","Sapphire Fan Shoes","Burgundy Gold Snowflake Shoes","Black Silver Diamond Shoes","Turquoise Cascade Shoes","Emerald Rose Shoes","Teal Velvet Shoes","Teal Peacock Shoes","Rose Gold Pink Shoes","Champagne Pearl Shoes","Emerald Bow Shoes","Emerald Filigree Shoes","Mrs. Claus Shoes","America shoes","Scarlet Cascade Wine Heels","Royal Sapphire Filigree Heels","Pink Filigree Jewel Heels","Golden Sunflower Heels","Purple Sunflower Heels"
     ];
     shoeOrder.forEach(function(nm){ var src=cardsByName[nm]; if(src) grids.shoes.appendChild(src.cloneNode(true)); });
   }
