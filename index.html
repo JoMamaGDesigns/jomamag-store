@@ -401,8 +401,8 @@ body.gate-open{overflow:hidden}
       <article class="vip-card" data-request-kind="showcase" data-name="j. macnasty top"><img class="card-img" src="assets/j-macnasty-top-true.png" alt="J. MacNasty Top — special request piece, made for one person only, display only"><h3>J. MacNasty Top</h3><p class="vip-line">Made for J. MacNasty — one only.</p><span class="display-tag">Display</span></article>
       <article class="vip-card" data-request-kind="showcase" data-name="brass balls tee"><img class="card-img" src="assets/brass-balls-tee-render.png" alt="Brass Balls Tee — special request piece, made for Abrasspair, display only"><h3>Brass Balls Tee</h3><p class="vip-line">Made for Abrasspair. One only.</p><span class="display-tag">Display</span></article>
       <!-- NorCal Ice-Warrior set: bought by NorCal, back to display-only at Catherine's word (2026-12-24) — no buy link, no price shown; catalogue entries carry display:true. -->
-      <article class="vip-card" data-request-kind="showcase" data-name="norcal ice-warrior top"><img class="card-img" src="assets/norcal-ice-warrior-top-card.png" alt="NorCal Ice-Warrior Top — made for NorCal, display only"><h3>NorCal Ice-Warrior Top</h3><p class="vip-line">Made for NorCal. Matches the NorCal Ice-Warrior Pants.</p><span class="display-tag">Display</span></article>
-      <article class="vip-card" data-request-kind="showcase" data-name="norcal ice-warrior pants"><img class="card-img" src="assets/norcal-ice-warrior-pants-render.png" alt="NorCal Ice-Warrior Pants — made for NorCal, display only"><h3>NorCal Ice-Warrior Pants</h3><p class="vip-line">Made for NorCal. Matches the NorCal Ice-Warrior Top.</p><span class="display-tag">Display</span></article>
+      <article class="vip-card" data-request-kind="showcase" data-name="norcal ice-warrior top"><img class="card-img" src="assets/norcal-ice-warrior-top-card.png" alt="NorCal Ice-Warrior Top — made for NorCal, display only"><h3>NorCal Ice-Warrior Top</h3><p class="vip-line">Made for NorCal. Matches the NorCal Ice-Warrior Pants and Boots.</p><span class="display-tag">Display</span></article>
+      <article class="vip-card" data-request-kind="showcase" data-name="norcal ice-warrior pants"><img class="card-img" src="assets/norcal-ice-warrior-pants-render.png" alt="NorCal Ice-Warrior Pants — made for NorCal, display only"><h3>NorCal Ice-Warrior Pants</h3><p class="vip-line">Made for NorCal. Matches the NorCal Ice-Warrior Top and Boots.</p><span class="display-tag">Display</span></article>
       <!-- Moved under Display at Catherine's word (2026-11-22): The Blammer — a piece made for one person — stands here as a display piece only, no buy link and no price shown, and nowhere in the buyable catalogue; its catalogue entry carries display:true. -->
       <article class="vip-card" data-request-kind="showcase" data-name="the blammer"><img class="card-img" src="assets/blammer-card.png" alt="The Blammer — special request piece, made for Chopsanity, display only"><h3>The Blammer</h3><p class="vip-line">Made for Chopsanity. One only.</p><span class="display-tag">Display</span></article>
       <!-- Moved under Display at Catherine's word (2026-11-23): the Ruby Harvest Gown — made for Showbread1 — stands here as a display piece only, no buy link and no price shown, and nowhere in the buyable catalogue; its catalogue entry carries display:true. If somebody wants it, they can request it. -->
@@ -967,6 +967,7 @@ body.gate-open{overflow:hidden}
 <script src="assets/turquoise-filigree-gown-20261223.js"></script>
 <script src="assets/turquoise-filigree-heels-20261223.js"></script>
 <script src="assets/brown-damask-velvet-pants-20261224.js"></script>
+<script src="assets/norcal-ice-warrior-boots-20261224.js"></script>
 <script>
 var ITEMS = [
   /* The Rose Capsule */
@@ -1220,7 +1221,7 @@ var ITEMS = [
   {name:"Snowflake Fitted Jeans", price:250, cat:"jeans", catLabel:"Jeans · Fitted", note:"Navy fitted jeans scattered with snowflakes — the winter pair for the jeans wall.", url:"https://horizon.meta.com/avatar/item?id=1107779135372265", img:"assets/snowflake-CARD-V2-from-meta-render.png", imgAlt:"Snowflake Fitted Jeans — the finished garment, front view, Meta render"},
   /* Store opening 2026-11-11 — fully verified in the reconciliation: name, price, Listing ID and garment picture all sourced */
   {name:"Justin Time Top", price:100, cat:"signature", catLabel:"Men's top", note:"The top made for Justin Time.", display:true, url:"https://horizon.meta.com/avatar/item?id=1902441010736004", img:"assets/justin-time-top-render.png", imgAlt:"Justin Time Top — the finished garment, front view, bench render"},
-  {name:"NorCal Ice-Warrior Pants", price:250, cat:"signature", catLabel:"Men's pants — Matching set", note:"Made for NorCal. Ice-armour pants — matches the NorCal Ice-Warrior Top.", display:true, url:"https://horizon.meta.com/avatar/item?id=1007707309013383", img:"assets/norcal-ice-warrior-pants-render.png", imgAlt:"NorCal Ice-Warrior Pants — the finished pants, front view, bench render"},
+  {name:"NorCal Ice-Warrior Pants", price:250, cat:"signature", catLabel:"Men's pants — Matching set", note:"Made for NorCal. Ice-armour pants — matches the NorCal Ice-Warrior Top and Boots.", display:true, url:"https://horizon.meta.com/avatar/item?id=1007707309013383", img:"assets/norcal-ice-warrior-pants-render.png", imgAlt:"NorCal Ice-Warrior Pants — the finished pants, front view, bench render"},
 
   /* Store completion pass 2026-11-11 — the remaining published pieces from the harvest: name, price, Listing ID and garment picture all verified */
   {name:"Too Blessed to Be Stressed. Too Tired to Care. Top", price:250, cat:"signature", catLabel:"Men's tee", note:"Too blessed to be stressed. Too tired to care. The tee says it for you.", url:"https://horizon.meta.com/avatar/item?id=1913470600017499", img:"assets/storecard-blessed-tired-META-20261124.png", imgAlt:"Too Blessed to Be Stressed. Too Tired to Care. Top — the finished tee, front view, bench render"},
@@ -1282,7 +1283,8 @@ var ITEMS = [
      surface in any view, language, search or count; its matching bottoms were kept, per
      her addendum. (Its old catalogue index sat past the end of the per-language note
      arrays, so removing the entry leaves their alignment untouched.) */
-  {name:"NorCal Ice-Warrior Top", price:250, cat:"signature", catLabel:"Men's top — Matching set", note:"Made for NorCal. Ice-armour top — matches the NorCal Ice-Warrior Pants.", display:true, url:"https://horizon.meta.com/avatar/item?id=1895604848290685", img:"assets/norcal-ice-warrior-top-card.png", imgAlt:"NorCal Ice-Warrior Top — the finished garment, front view, bench render"},
+  {name:"NorCal Ice-Warrior Top", price:250, cat:"signature", catLabel:"Men's top — Matching set", note:"Made for NorCal. Ice-armour top — matches the NorCal Ice-Warrior Pants and Boots.", display:true, url:"https://horizon.meta.com/avatar/item?id=1895604848290685", img:"assets/norcal-ice-warrior-top-card.png", imgAlt:"NorCal Ice-Warrior Top — the finished garment, front view, bench render"},
+  {name:"NorCal Ice-Warrior Boots", price:250, cat:"signature", catLabel:"Men's boots — Matching set", note:"Made for NorCal. Ice-armour boots, scarab and spike strap — matches the NorCal Ice-Warrior Top and Pants.", url:"https://horizon.meta.com/avatar/item?id=2234932403759037", img:window.__NORCAL_BOOTS_IMG, imgAlt:"NorCal Ice-Warrior Boots — side view, scarab, NORCAL and spike strap, bench render"},
   {name:"J. MacNasty Top", price:100, cat:"signature", catLabel:"Men's top", note:"The top made for J. MacNasty.", display:true, url:"https://horizon.meta.com/avatar/item?id=2309769803180306", img:"assets/j-macnasty-top-true.png", imgAlt:"J. MacNasty Top — the finished garment, front view, bench render"},
   {name:"Spi-Dheer-Man Sweatshirt Top", price:75, cat:"signature", catLabel:"Men's sweatshirt — Matching set", note:"The Spi-Dheer-Man sweatshirt — the fourth piece of his set.", showcase:true, url:"https://horizon.meta.com/avatar/item?id=2187533488864487", img:"assets/spi-dheer-man-sweatshirt.jpg", imgAlt:"Spi-Dheer-Man Sweatshirt Top — the finished garment, front view, bench render"},
   {name:"Warlock Coat", price:250, cat:"signature", catLabel:"Warlock · Coat — Matching set", note:"The Warlock coat — pairs with the Warlock Pants.", url:"https://horizon.meta.com/avatar/item?id=1434745761409683", img:"assets/warlock-coat-render.jpg", imgAlt:"Warlock Coat — the finished coat, front view, bench render"},
@@ -4085,7 +4087,7 @@ function render(){
       "Alaari Aso Oke Hoodie","Alaari Aso Oke Jogger Pants",
       "Earth Bogolan Hoodie","Earth Bogolan Jogger Pants","Earth Bogolan Crew",
       "Indigo Bogolan Hoodie","Indigo Bogolan Jogger Pants","Kente Zigzag Cap"],
-      ["NorCal Ice-Warrior Top","NorCal Ice-Warrior Pants"],
+      ["NorCal Ice-Warrior Top","NorCal Ice-Warrior Pants","NorCal Ice-Warrior Boots"],
       ["Pirate Captain Coat","Pirate Captain Trousers"],
       ["I'll Just Buy More Chips!! Shirt","I'll Just Buy More Chips!! Pants","I'll Just Buy More Chips!! Hat"],
       ["Warlock Coat","Warlock Pants"],
