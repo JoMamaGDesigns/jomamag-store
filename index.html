@@ -243,7 +243,7 @@ footer{margin-top:56px;border-top:2px solid var(--gold);padding:28px 0 44px;colo
 .lang-btn[aria-pressed="true"]{background:var(--gold-bright);color:#241038;border-color:var(--gold-bright);font-weight:600}
 [dir="rtl"] .bty-arrow{display:inline-block;transform:scaleX(-1)}
 [dir="rtl"] .sec-mask{margin-right:0;margin-left:10px}
-/* Background music: hidden own-hosted Christmas audio; corner button is the only visible control. */
+/* Background music: hidden smooth-jazz audio; corner button is the only visible control. */
 #ytHolder{position:fixed;left:-400px;top:0;width:320px;height:180px;pointer-events:none;overflow:hidden} #ytHolder iframe{width:100%;height:100%;border:0;display:block} .sound-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--purple-deep);color:var(--gold-bright);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
 .sound-btn:hover{background:#2c1150}
 .sound-btn svg{width:18px;height:18px;flex:none}
@@ -884,11 +884,11 @@ body.gate-open{overflow:hidden}
     <p>#JoMamaG · Sharp and clean, every time.</p>
     <p class="small">Please know: everything in this shop is avatar clothing for Meta Horizon, worn in Horizon Worlds and the Avatar Editor. Prices are in Meta Credits, and all sales happen through Meta&rsquo;s own system, under Meta&rsquo;s rules — Meta may restrict, change, or remove listings under its policies. These pieces live inside Meta&rsquo;s platform, so they can&rsquo;t be transferred or used outside it.</p>
     <p class="small">Thinking of a special request? The Special Requests Accepted invitation on this page explains what can and can&rsquo;t be made under Meta&rsquo;s rules.</p>
-      <p class="small">Christmas music streamed from YouTube. Fallback tracks: &ldquo;Oh, Christmas Tree&rdquo;, &ldquo;Deck the Halls A&rdquo;, &ldquo;Silent Night&rdquo; and &ldquo;It Came Upon a Midnight Clear&rdquo; by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.</p>
+      <p class="small">Smooth jazz streamed from YouTube.</p>
   </div>
 </footer>
 
-<!-- Background music: Catherine's Soul Holiday playlist video on YouTube; Enter is the play button. -->
+<!-- Background music: Catherine's smooth jazz video on YouTube; Enter is the play button. -->
 <div id="ytHolder" aria-hidden="true"><div id="ytPlayer"></div></div>
 <button class="sound-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Music on — tap to turn the background music off">
   <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
@@ -4827,16 +4827,13 @@ lineTabs.forEach(function(tab){
 applyFilter();
 </script>
 <script>
-/* Christmas music — Catherine's Soul Holiday pick, streamed from YouTube through
-   YouTube's official IFrame API (the "SOUL HOLIDAY PLAYLIST" classic soul
-   Christmas video 83HgzR0DMp0; nothing downloaded or rehosted).
+/* Smooth jazz — Catherine's previous pick, streamed from YouTube through
+   YouTube's official IFrame API (video JdkAqW2PwX8; nothing downloaded or rehosted).
    Enter IS the play button; the corner sound button is the only visible control; the
-   video loops. If YouTube ever refuses the embed, the
-   shop's hosted Kevin MacLeod Christmas tracks take over automatically so the shop
-   is never silent. */
+   video loops. */
 (function(){
-  var VIDEO_ID="83HgzR0DMp0";
-  var TRACKS=["assets/christmas-music-1.txt","assets/christmas-music-2.txt","assets/christmas-music-3.txt","assets/christmas-music-4.txt"];
+  var VIDEO_ID="JdkAqW2PwX8";
+  var TRACKS=[];
   var btn=document.getElementById("soundBtn"),label=document.getElementById("soundLabel");
   var iconOn=document.getElementById("soundIconOn"),iconOff=document.getElementById("soundIconOff");
   var gate=document.getElementById("entryGate"),gateBtn=document.getElementById("gateEnter");
@@ -4873,6 +4870,7 @@ applyFilter();
     return loading[i];
   }
   function playTrack(i){
+    if(!TRACKS.length) return;
     track=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
     if(cache[track]){
       if(audio.src!==cache[track]) audio.src=cache[track];
@@ -4915,7 +4913,7 @@ applyFilter();
         events:{
           onReady:function(){
             playerReady=true;
-            try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Catherine's Soul Holiday pick"); } }catch(e){}
+            try{ var f=player.getIframe(); if(f){ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture"); f.setAttribute("title","Shop music — Catherine's smooth jazz pick"); } }catch(e){}
             try{ player.setVolume(22); }catch(e){}
             if(wantMusic()||pendingPlay) startAudible();
           },
