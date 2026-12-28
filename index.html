@@ -141,6 +141,10 @@ body.searching .langbar,body.searching .credits-entry,body.searching .linebar,bo
 
 /* Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px;margin:18px 0 10px}
+/* Men's suits stand as sets (Catherine, 2026-12-28): each jacket with its own pants in one block, never split across rows. */
+[data-grid="suits-men"]{grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr))}
+.suit-set{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.suit-set:has(>.card:not(.hidden)){display:grid}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(8,1,18,.35);display:flex;flex-direction:column;gap:8px}
 .card-img{width:calc(100% + 40px);max-width:none;height:220px;object-fit:cover;margin:-20px -20px 6px;border-radius:15px 15px 0 0;border-bottom:2px solid var(--gold)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -633,7 +637,7 @@ body.gate-open{overflow:hidden}
       <div>
         <h2 id="suits-men-h"><svg class="sec-mask" aria-hidden="true"><use href="#mg-mask"/></svg>Men&rsquo;s Suits</h2>
         <div class="gold-rule"></div>
-        <p class="lede">His suits gathered in one place — the Country Class blazer with its dress pants, and Armani&rsquo;s four suits for the men&rsquo;s line: the Cream Vine, the Black Vine Diamond, the Black Bolero and the clean Black Tuxedo.</p>
+        <p class="lede">His suits gathered in one place, each jacket standing with its own pants — Country Class, Cream Vine, Black Vine Diamond, Black Bolero, Black Tuxedo, Crystal Origami, the velvet suits and the satin bow suits.</p>
       </div>
     </div>
     <div class="grid" data-grid="suits-men"></div>
@@ -4395,8 +4399,15 @@ function render(){
      pieces: the Country Class suit (blazer and its dress pants) and Armani's four suits
      for the line, piece by piece, each set's pieces adjacent in set order. */
   if(grids.suitsmen){
-    var suitsOrder=["Country Class Men's Blazer","Country Class Dress Pants","Cream Vine Jacket","Cream Vine Trousers","Black Vine Diamond Jacket","Black Vine Diamond Trousers","Black Bolero Jacket","Black Bolero Pants","Black Tuxedo Shirt Top","Black Tuxedo Red Ruffle Top","Black Tuxedo White Ruffle Top","Black Tuxedo Trousers","Crystal Crane Blazer","Crystal Origami Quilted Jacket","Ruby Velvet Christmas Suit Jacket", "Ruby Velvet Christmas Suit Pants", "Emerald Velvet Christmas Suit Jacket", "Emerald Velvet Christmas Suit Pants", "Royal Purple Velvet Christmas Suit Jacket","Royal Purple Velvet Christmas Suit Pants","Midnight Velvet Christmas Suit Jacket","Midnight Velvet Christmas Suit Pants","Red Satin Bow Suit Jacket","Red Satin Bow Suit Pants","Black Satin Bow Suit Jacket","Black Satin Bow Suit Pants","Royal Blue Bow Suit Jacket","Royal Blue Bow Suit Pants","Royal Green Bow Suit Jacket","Royal Green Bow Suit Pants"];
-    suitsOrder.forEach(function(nm){ var src=cardsByName[nm]; if(src) grids.suitsmen.appendChild(src.cloneNode(true)); });
+    /* Each suit is one set block — jacket first, its pants right beside it — so a pair
+       never splits across rows however wide the screen is (Catherine, 2026-12-28:
+       "the suits in the men's shop are not together with their pants"). */
+    var suitSets=[["Country Class Men's Blazer","Country Class Dress Pants"],["Cream Vine Jacket","Cream Vine Trousers"],["Black Vine Diamond Jacket","Black Vine Diamond Trousers"],["Black Bolero Jacket","Black Bolero Pants"],["Black Tuxedo Shirt Top","Black Tuxedo Trousers","Black Tuxedo Red Ruffle Top","Black Tuxedo White Ruffle Top"],["Crystal Crane Blazer","Crystal Origami Trousers","Crystal Origami Quilted Jacket"],["Ruby Velvet Christmas Suit Jacket","Ruby Velvet Christmas Suit Pants"],["Emerald Velvet Christmas Suit Jacket","Emerald Velvet Christmas Suit Pants"],["Royal Purple Velvet Christmas Suit Jacket","Royal Purple Velvet Christmas Suit Pants"],["Midnight Velvet Christmas Suit Jacket","Midnight Velvet Christmas Suit Pants"],["Red Satin Bow Suit Jacket","Red Satin Bow Suit Pants"],["Black Satin Bow Suit Jacket","Black Satin Bow Suit Pants"],["Royal Blue Bow Suit Jacket","Royal Blue Bow Suit Pants"],["Royal Green Bow Suit Jacket","Royal Green Bow Suit Pants"]];
+    suitSets.forEach(function(set){
+      var box=document.createElement("div"); box.className="suit-set";
+      set.forEach(function(nm){ var src=cardsByName[nm]; if(src) box.appendChild(src.cloneNode(true)); });
+      if(box.children.length) grids.suitsmen.appendChild(box);
+    });
   }
   /* The Women's Suits shelf — the Deep Violet suit stands together here as a women's set
      (Catherine's word, 2026-11-20: it looks like a woman's outfit, not a man's), jacket
